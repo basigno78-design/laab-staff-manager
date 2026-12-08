@@ -1,0 +1,67 @@
+name: Import LAAB project ZIP
+
+on:
+  push:
+    paths:
+      - "LAAB_Staff_Manager_aggiornato.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract and validate project
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          archive = Path("LAAB_Staff_Manager_aggiornato.zip")
+          if not archive.is_file():
+              raise SystemExit("Carica prima LAAB_Staff_Manager_aggiornato.zip nella root del repository.")
+
+          temp = Path("/tmp/laab-import")
+          temp.mkdir(parents=True, exist_ok=True)
+          with ZipFile(archive) as z:
+              for item in z.infolist():
+                  name = Path(item.filename)
+                  if name.is_absolute() or ".." in name.parts:
+                      raise SystemExit("Archivio rifiutato: percorso non sicuro.")
+              z.extractall(temp)
+
+          if not (temp / "package.json").is_file() or not (temp / "src" / "main.jsx").is_file():
+              raise SystemExit("Archivio non valido: mancano package.json o src/main.jsx.")
+
+          for item in temp.iterdir():
+              target = Path(item.name)
+              if target.name == ".git":
+                  continue
+              if item.is_dir():
+                  shutil.copytree(item, target, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(item, target)
+          archive.unlink()
+          PY
+
+      - name: Commit imported source
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da registrare."
+          else
+            git commit -m "Import complete LAAB Staff Manager source"
+            git push
+          fi
