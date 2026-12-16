@@ -20,3 +20,5 @@
 .login .brand-copy small{font-size:9px}
 .login .brand-copy i{font-size:9px}
 @media(max-width:650px){.brand-monogram{width:52px;height:48px;flex-basis:52px;font-size:33px}.brand-copy b{font-size:19px}}
+
+.brand-logo-img{display:block;width:94px;height:auto;max-height:76px;object-fit:contain;flex:0 0 auto}.login .brand-logo-img{width:120px;max-height:96px}@media(max-width:650px){.brand-logo-img{width:82px;max-height:68px}}
