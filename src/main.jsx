@@ -26,7 +26,8 @@ function App(){
  own(db.from("compensation_items").select("id,instructor_id,description,amount,earned_on,item_type").order("earned_on",{ascending:false}).limit(250)),
  studioFilter(db.from("documents").select("id,title,category,storage_key,original_filename,visibility,created_at").order("created_at",{ascending:false})),
  studioFilter(db.from("announcements").select("id,title,body,pinned,published_at,created_at").order("created_at",{ascending:false})),
- studioFilter(db.from("lesson_types").select("id,name,max_participants,is_active").eq("is_active",true).order("name")),\n studioFilter(db.from("studio_locations").select("id,name").eq("is_active",true).order("name"))
+ studioFilter(db.from("lesson_types").select("id,name,max_participants,is_active").eq("is_active",true).order("name")),
+ studioFilter(db.from("studio_locations").select("id,name").eq("is_active",true).order("name"))
  ]);
  const [staff,shifts,attendance,rates,pay,docs,news,lessons,locations]=requests;const failed=requests.find(x=>x.error);if(failed)setError(failed.error.message);
  setData({staff:staff.data||[],shifts:shifts.data||[],attendance:attendance.data||[],rates:rates.data||[],pay:pay.data||[],docs:docs.data||[],news:news.data||[],lessons:lessons.data||[],locations:locations.data||[]});setBusy(false)}
