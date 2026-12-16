@@ -22,3 +22,11 @@
 @media(max-width:650px){.brand-monogram{width:52px;height:48px;flex-basis:52px;font-size:33px}.brand-copy b{font-size:19px}}
 
 .brand-logo-img{display:block;width:94px;height:auto;max-height:76px;object-fit:contain;flex:0 0 auto}.login .brand-logo-img{width:120px;max-height:96px}@media(max-width:650px){.brand-logo-img{width:82px;max-height:68px}}
+
+/* Clean LAAB wordmark */
+.brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:0 10px}
+.brand-wordmark .brand-laab{font-family:'Playfair Display',Georgia,serif;font-size:42px;line-height:1;color:#376d68;letter-spacing:.02em;font-weight:600}
+.brand-wordmark .brand-pilates{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.15;color:#376d68;font-weight:500;white-space:nowrap}
+.login .brand-wordmark{align-items:center}
+.login .brand-wordmark .brand-laab{font-size:52px}
+.login .brand-wordmark .brand-pilates{font-size:25px}
