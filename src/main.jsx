@@ -50,7 +50,7 @@ function App(){
  {page==="news"&&<News data={data} profile={profile} admin={admin} act={act} flash={flash}/> }
  <footer>LAAB STUDIO PILATES · STAFF MANAGER</footer></main></div>
 }
-function Brand(){return <div className="brand"><div className="logo">L</div><div><b>LAAB</b><small>STUDIO PILATES</small></div></div>}
+function Brand(){return <div className="brand"><div className="brand-monogram"><span>L</span><span>A</span><span>B</span></div><div className="brand-copy"><b>Pilates Club</b><small>BRESCIA | SIRMIONE</small><i>EST. 2024</i></div></div>}
 function Login({error,setError}){const [email,E]=useState(""),[password,P]=useState(""),[busy,B]=useState(false);async function go(e){e.preventDefault();B(true);setError("");const {error}=await db.auth.signInWithPassword({email,password});if(error)setError("Email o password non corrette.");B(false)}return <div className="center"><section className="login"><Brand/><p className="eyebrow">STAFF MANAGER</p><h1>Benvenuta</h1><p>Accedi alla tua area personale.</p>{error&&<div className="alert">{error}</div>}<form onSubmit={go}><label>Email</label><input type="email" value={email} onChange={e=>E(e.target.value)} required/><label>Password</label><input type="password" value={password} onChange={e=>P(e.target.value)} required/><button className="primary" disabled={busy}>{busy?"Accesso…":"Accedi"}</button></form><small className="muted">Accesso personale protetto</small></section></div>}
 function Heading({title,sub,children}){return <div className="heading"><div><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>{children}</div>}
 function Empty({children="Nessun dato ancora registrato."}){return <div className="empty">{children}</div>}
