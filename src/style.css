@@ -30,3 +30,13 @@
 .login .brand-wordmark{align-items:center}
 .login .brand-wordmark .brand-laab{font-size:52px}
 .login .brand-wordmark .brand-pilates{font-size:25px}
+
+/* LAAB brand: black L, beige A-A-B, Pilates Club in petrol green */
+.brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:0 10px}
+.brand-wordmark .brand-laab{display:flex;gap:0;font-family:'Playfair Display',Georgia,serif;font-size:42px;line-height:1;color:#c5ad8a;letter-spacing:.015em;font-weight:600}
+.brand-wordmark .brand-laab span:first-child{color:#171717}
+.brand-wordmark .brand-laab span:not(:first-child){color:#c5ad8a}
+.brand-wordmark .brand-pilates{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.15;color:#376d68;font-weight:500;white-space:nowrap}
+.login .brand-wordmark{align-items:center}
+.login .brand-wordmark .brand-laab{font-size:52px}
+.login .brand-wordmark .brand-pilates{font-size:25px}
