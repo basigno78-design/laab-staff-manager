@@ -41,8 +41,8 @@
 .login .brand-wordmark .brand-laab{font-size:52px}
 .login .brand-wordmark .brand-pilates{font-size:25px}
 
-/* Center the original logo and shape its white background as an oval */
+/* Center the original logo in a larger oval without cropping its lettering */
 .brand{justify-content:center;padding:0 6px}
-.brand-logo-img{width:112px;height:84px;max-height:none;object-fit:cover;border-radius:50%;margin:0 auto}
-.login .brand-logo-img{width:126px;height:94px;max-height:none}
-@media(max-width:650px){.brand-logo-img{width:104px;height:78px;max-height:none}}
+.brand-logo-img{width:140px;height:112px;max-height:none;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto}
+.login .brand-logo-img{width:150px;height:120px;max-height:none}
+@media(max-width:650px){.brand-logo-img{width:132px;height:106px;max-height:none}}
