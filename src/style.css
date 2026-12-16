@@ -4,3 +4,19 @@
 
 .formgrid textarea,.stack textarea{width:100%;padding:11px 12px;border:1px solid #dfe4dc;border-radius:8px;background:#fcfcfa;color:#344038;outline-color:#829686;resize:vertical}
 .tr{grid-template-columns:1fr 1.4fr .7fr .8fr}.link.danger{color:#a65e50}.link.danger:hover{text-decoration:underline}
+
+/* LAAB Pilates Club brand identity */
+.brand{gap:12px;align-items:center;padding:0 6px}
+.brand-monogram{position:relative;width:58px;height:52px;flex:0 0 58px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:37px;line-height:1;letter-spacing:-.16em;color:#c5ad8a}
+.brand-monogram span:first-child{color:#111;transform:translateX(2px)}
+.brand-monogram span:nth-child(2){color:#c5ad8a;z-index:1;transform:translateX(-1px)}
+.brand-monogram span:last-child{color:#c5ad8a;transform:translateX(-3px)}
+.brand-copy b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-.025em;font-size:21px;color:#376d68;white-space:nowrap}
+.brand-copy small{display:block;font-size:8px;letter-spacing:.13em;color:#376d68;margin-top:3px;white-space:nowrap}
+.brand-copy i{display:inline-block;font-style:normal;font-size:8px;font-weight:700;letter-spacing:.04em;color:#376d68;border:1px solid #376d68;border-radius:20px;padding:2px 8px;margin-top:4px}
+.login .brand{gap:13px;justify-content:center;margin-bottom:32px}
+.login .brand-monogram{width:75px;height:66px;flex-basis:75px;font-size:48px}
+.login .brand-copy b{font-size:27px}
+.login .brand-copy small{font-size:9px}
+.login .brand-copy i{font-size:9px}
+@media(max-width:650px){.brand-monogram{width:52px;height:48px;flex-basis:52px;font-size:33px}.brand-copy b{font-size:19px}}
