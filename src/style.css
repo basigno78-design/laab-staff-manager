@@ -96,3 +96,8 @@
  .layout.sidebar-collapsed .sidebar .logout{font-size:0;justify-content:center}
  .layout.sidebar-collapsed main{max-width:none;width:calc(100% - 72px);padding-left:clamp(16px,3vw,42px);padding-right:clamp(16px,3vw,42px)}
 }
+
+
+/* Sidebar toggle belongs in the page header, not floating over the navigation */
+@media(min-width:651px){.sidebar-toggle{display:flex;position:static;z-index:auto;left:auto;top:auto;width:40px;height:40px;flex:0 0 40px;margin-right:14px;align-items:center;justify-content:center;border:1px solid #dce3d8;border-radius:10px;background:#f8f8f4;color:#526b59;box-shadow:none;cursor:pointer}.sidebar-toggle:hover{background:#e8ede6}header{justify-content:flex-start}header>div{flex:1}}
+@media(max-width:650px){.sidebar-toggle{display:none}}
