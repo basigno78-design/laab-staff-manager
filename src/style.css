@@ -63,3 +63,16 @@
 .calendar-day small{font-size:13px;line-height:1.5;letter-spacing:0}
 .calendar-month{font-size:34px;margin:24px 0 14px}
 @media(max-width:650px){.booking-calendar{min-width:880px;gap:8px}.calendar-day{min-height:145px;padding:12px}.calendar-day small{font-size:13px}.calendar-weekday{font-size:15px}}
+
+/* Mobile navigation: slide-in drawer, swipe and persistent toggle; content fills screen */
+.sidebar-scrim{display:none}
+.sidebar-toggle{display:none}
+@media(max-width:650px){
+ .sidebar-toggle{display:flex;position:fixed;z-index:7;left:12px;top:17px;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid #dce3d8;border-radius:10px;background:#f8f8f4;color:#526b59;box-shadow:0 2px 8px #25362914}
+ header{padding-left:45px}
+ .sidebar{position:fixed;z-index:8;left:-280px;top:0;bottom:0;width:270px;max-width:85vw;min-height:100dvh;height:100dvh;overflow-y:auto;transition:left .22s ease;box-shadow:none}
+ .sidebar.open{left:0;box-shadow:8px 0 25px #26352a22}
+ .sidebar-scrim.visible{display:block;position:fixed;inset:0;z-index:6;background:#1f2c2480}
+ main{width:100%;max-width:none;padding:0 12px}
+ header{width:100%}
+}
