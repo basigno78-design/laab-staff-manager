@@ -37,7 +37,8 @@ function App(){
  async function act(fn){setBusy(true);setError("");try{await fn();await loadData()}catch(e){setError(e.message||"Operazione non riuscita")}finally{setBusy(false)}}
  function flash(t){setMsg(t);setTimeout(()=>setMsg(""),3500)}
  if(!db)return <div className="center"><section className="login"><Brand/><h1>Configurazione necessaria</h1><p>Copia <code>.env.example</code> in <code>.env</code> e inserisci la publishable key Supabase. Non usare la service-role key.</p></section></div>;
- if(!session)return <Login error={error} setError={setError}/>;\n if(new URLSearchParams(window.location.search).get("invite")==="1")return <SetInitialPassword/>;
+ if(!session)return <Login error={error} setError={setError}/>;
+ if(new URLSearchParams(window.location.search).get("invite")==="1")return <SetInitialPassword/>;
  if(!profile)return <div className="center">Caricamento area personale…</div>;
  const admin=profile.role==="admin";
  const nav=admin?[["home","Panoramica",Activity],["staff","Anagrafica istruttrici",Users],["clients","Gestione clienti",UserRound],["accounting","Contabilità",Receipt],["shifts","Turni",CalendarDays],["attendance","Presenze",Clock3],["pay","Compensi",Wallet],["docs","Documenti",FileText],["news","Comunicazioni",Megaphone],["leave","Ferie e assenze",ClipboardList],["chat","Chat",MessageCircle]]:[["home","La mia giornata",Activity],["shifts","I miei turni",CalendarDays],["attendance","Presenze",Clock3],["pay","I miei compensi",Wallet],["docs","Documenti",FileText],["news","Comunicazioni",Megaphone],["leave","Ferie e assenze",ClipboardList],["chat","Chat",MessageCircle]];
