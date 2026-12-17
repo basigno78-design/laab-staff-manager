@@ -25,7 +25,8 @@ function App(){
  (p.role==="admin" ? db.from("instructor_rates").select("id,instructor_id,amount,valid_from,valid_to").order("valid_from",{ascending:false}) : db.from("instructor_rates").select("id,instructor_id,amount,valid_from,valid_to").eq("instructor_id",p.id).order("valid_from",{ascending:false})), 
  own(db.from("compensation_items").select("id,instructor_id,shift_id,description,amount,earned_on,item_type").order("earned_on",{ascending:false}).limit(250)),
  studioFilter(db.from("documents").select("id,title,category,storage_key,original_filename,visibility,created_at").order("created_at",{ascending:false})),
- studioFilter(db.from("announcements").select("id,title,body,pinned,published_at,created_at").order("created_at",{ascending:false})),\n (p.role==="admin" ? db.from("leave_requests").select("id,instructor_id,request_type,starts_on,ends_on,reason,status,decided_by,decided_at,decision_note,created_at").order("created_at",{ascending:false}) : db.from("leave_requests").select("id,instructor_id,request_type,starts_on,ends_on,reason,status,decided_by,decided_at,decision_note,created_at").eq("instructor_id",p.id).order("created_at",{ascending:false})),
+ studioFilter(db.from("announcements").select("id,title,body,pinned,published_at,created_at").order("created_at",{ascending:false})),
+ (p.role==="admin" ? db.from("leave_requests").select("id,instructor_id,request_type,starts_on,ends_on,reason,status,decided_by,decided_at,decision_note,created_at").order("created_at",{ascending:false}) : db.from("leave_requests").select("id,instructor_id,request_type,starts_on,ends_on,reason,status,decided_by,decided_at,decision_note,created_at").eq("instructor_id",p.id).order("created_at",{ascending:false})),
  studioFilter(db.from("lesson_types").select("id,name,max_participants,is_active").eq("is_active",true).order("name")),
  studioFilter(db.from("studio_locations").select("id,name").eq("is_active",true).order("name"))
  ]);
