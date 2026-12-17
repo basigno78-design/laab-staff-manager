@@ -76,3 +76,17 @@
  main{width:100%;max-width:none;padding:0 12px}
  header{width:100%}
 }
+
+/* Desktop sidebar collapse: keep icon navigation and let active page use full width */
+@media(min-width:651px){
+ .layout.sidebar-collapsed .sidebar{width:72px;padding:24px 10px;overflow:hidden}
+ .layout.sidebar-collapsed .sidebar .brand{display:none}
+ .layout.sidebar-collapsed .sidebar .studio,.layout.sidebar-collapsed .sidebar>small{display:none}
+ .layout.sidebar-collapsed .sidebar .nav{justify-content:center;padding:13px 8px;gap:0}
+ .layout.sidebar-collapsed .sidebar .nav-label{display:none}
+ .layout.sidebar-collapsed .sidebar .sidebottom{padding:16px 0 0;align-items:center}
+ .layout.sidebar-collapsed .sidebar .sidebottom .secure{font-size:0;margin-bottom:8px}
+ .layout.sidebar-collapsed .sidebar .sidebottom b,.layout.sidebar-collapsed .sidebar .sidebottom small{display:none}
+ .layout.sidebar-collapsed .sidebar .logout{font-size:0;justify-content:center}
+ .layout.sidebar-collapsed main{max-width:none;width:calc(100% - 72px);padding-left:clamp(16px,3vw,42px);padding-right:clamp(16px,3vw,42px)}
+}
