@@ -79,7 +79,7 @@
 
 /* Desktop and tablet landscape: show a clear, fixed sidebar toggle above the page */
 @media(min-width:651px){
- .sidebar-toggle{display:flex;position:fixed;z-index:20;left:14px;top:148px;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #dce3d8;border-radius:10px;background:#f8f8f4;color:#526b59;box-shadow:0 2px 8px #25362922;cursor:pointer}
+ .sidebar-toggle{display:flex;position:fixed;z-index:20;left:12px;top:12px;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid #dce3d8;border-radius:10px;background:#f8f8f4;color:#526b59;box-shadow:0 2px 8px #25362922;cursor:pointer}
  .sidebar-toggle:hover{background:#e8ede6}
 }
 
