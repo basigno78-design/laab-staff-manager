@@ -1,0 +1,13 @@
+{
+  "name": "LAAB Studio Pilates Staff Manager",
+  "short_name": "LAAB Staff",
+  "description": "Gestionale riservato del team LAAB Studio Pilates",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#718477",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}
