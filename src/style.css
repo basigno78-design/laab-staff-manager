@@ -101,3 +101,8 @@
 /* Sidebar toggle belongs in the page header, not floating over the navigation */
 @media(min-width:651px){.sidebar-toggle{display:flex;position:static;z-index:auto;left:auto;top:auto;width:40px;height:40px;flex:0 0 40px;margin-right:14px;align-items:center;justify-content:center;border:1px solid #dce3d8;border-radius:10px;background:#f8f8f4;color:#526b59;box-shadow:none;cursor:pointer}.sidebar-toggle:hover{background:#e8ede6}header{justify-content:flex-start}header>div{flex:1}}
 @media(max-width:650px){.sidebar-toggle{display:none}}
+
+
+/* Chat: separatore dei messaggi ancora da leggere */
+.unread-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:#7b8871;font-size:12px;font-weight:700;justify-content:center}
+.unread-divider:before,.unread-divider:after{content:"";height:1px;background:#d7dfd1;flex:1}
