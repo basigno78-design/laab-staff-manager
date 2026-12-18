@@ -15,6 +15,7 @@ function App(){
  const [page,setPage]=useState("home"),[recovery,setRecovery]=useState(new URLSearchParams(window.location.search).get("reset")==="1"||window.location.hash.includes("type=recovery")),[data,setData]=useState({staff:[],shifts:[],attendance:[],rates:[],pay:[],docs:[],news:[],leave:[],lessons:[],locations:[],clients:[],clientPackages:[],clientPayments:[],clientSessions:[],clientDocs:[],accounting:[]});
  const [busy,setBusy]=useState(false),[error,setError]=useState(""),[msg,setMsg]=useState(""),[mobile,setMobile]=useState(false),[sidebarCollapsed,setSidebarCollapsed]=useState(false),[notifications,setNotifications]=useState([]);
  const [touchStart,setTouchStart]=useState({x:0,y:0});
+ useEffect(()=>{if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("Registrazione service worker LAAB:",e))}},[]);
  useEffect(()=>{if(!db)return;db.auth.getSession().then(({data})=>setSession(data.session));const {data:sub}=db.auth.onAuthStateChange((event,s)=>{setSession(s);if(event==="PASSWORD_RECOVERY")setRecovery(true)});return()=>sub.subscription.unsubscribe()},[]);
  useEffect(()=>{if(session?.user)loadProfile();else{setProfile(null);setData({staff:[],shifts:[],attendance:[],rates:[],pay:[],docs:[],news:[],lessons:[],locations:[]})}},[session]);
  useEffect(()=>{if(profile?.role==="social_manager")setPage("social")},[profile]);
