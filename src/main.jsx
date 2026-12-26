@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 import { Activity, CalendarDays, Clock3, Users, Wallet, FileText, Megaphone, LogOut, Plus, RefreshCw, ShieldCheck, Menu, X, ClipboardList, MessageCircle, Send, UserRound, Bell, Receipt, FolderArchive } from "lucide-react";
 import "./style.css";
 
@@ -219,19 +221,19 @@ function FixedSpots({profile,flash}) {
  async function remove(row){if(!window.confirm("Eliminare questa riga dal piano del mese?"))return;const {error}=await db.from("booking_fixed_spots").delete().eq("id",row.id).eq("studio_id",profile.studio_id);if(error){E(error.message);return}FR(rows.filter(x=>x.id!==row.id));flash("Riga eliminata.")}
  async function copy(){const [y,m]=month.split("-").map(Number),prev=new Date(y,m-2,1),pm=`${prev.getFullYear()}-${String(prev.getMonth()+1).padStart(2,"0")}`;const {data,error}=await db.from("booking_fixed_spots").select("weekday,time_slot,client_name,notes,sort_order").eq("studio_id",profile.studio_id).eq("booking_center_id",centerId).eq("location_id",locationId).eq("month_key",pm+"-01");if(error){E(error.message);return}if(!data?.length){E("Il mese precedente non contiene righe da copiare.");return}if(rows.length&&!window.confirm("Il mese corrente contiene già righe. Aggiungere la copia senza cancellare quelle esistenti?"))return;const copied=data.map(x=>({...x,id:crypto.randomUUID(),studio_id:profile.studio_id,booking_center_id:centerId,location_id:locationId,month_key:month+"-01",created_by:profile.id}));const {error:ie}=await db.from("booking_fixed_spots").insert(copied);if(ie){E(ie.message);return}await loadRows();flash(`Piano di ${pm} copiato in ${month}; l’originale resta invariato.`)}
  async function exportPdf(){
-  const location=locations.find(x=>x.location_id===locationId)?.location_name||'Sede';
-  const center=centers.find(x=>x.id===centerId)?.name||'Centro prenotazioni';
-  const ordered=sortFixedSpots(rows);
-  // Apre subito la finestra dalla pressione del pulsante, evitando blocchi popup/download
-  // causati dal caricamento asincrono di librerie esterne.
-  const printWindow=window.open('','_blank');
-  if(!printWindow){alert('Chrome ha bloccato la finestra di stampa. Consenti i popup per questo sito e riprova.');return;}
-  const esc=value=>String(value??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const tableRows=ordered.map(r=>'<tr><td>'+esc(r.weekday)+'</td><td>'+esc(r.time_slot)+'</td><td>'+esc(r.client_name||'—')+'</td><td>'+esc(r.notes||'—')+'</td></tr>').join('');
-  printWindow.document.open();
-  printWindow.document.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>LAAB Posti Fissi '+esc(month)+'</title><style>body{font-family:Arial,sans-serif;color:#28352e;padding:24px}h1{font-size:20px;color:#607b68}h2{font-size:17px}p{font-size:12px}table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12px}th,td{border:1px solid #cbd5cb;padding:8px;text-align:left}th{background:#e8eee8}tr:nth-child(even){background:#f8faf8}@media print{body{padding:0}button{display:none}}</style></head><body><h1>LAAB STUDIO PILATES - STAFF MANAGER</h1><h2>Piano mensile Posti Fissi</h2><p><b>Sede:</b> '+esc(location)+'<br><b>Centro prenotazioni:</b> '+esc(center)+'<br><b>Mese:</b> '+esc(month)+'</p><table><thead><tr><th>Giorno</th><th>Orario</th><th>Nominativo</th><th>Note</th></tr></thead><tbody>'+tableRows+'</tbody></table><p>LAAB Studio Pilates · Staff Manager</p><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},250);};<\/script></body></html>');
-  printWindow.document.close();
-  flash('Si è aperta la stampa: scegli “Salva come PDF” e poi salva il file.');
+  try{
+   const location=locations.find(x=>x.location_id===locationId)?.location_name||'Sede';
+   const center=centers.find(x=>x.id===centerId)?.name||'Centro prenotazioni';
+   const ordered=sortFixedSpots(rows);
+   const pdf=new jsPDF();
+   pdf.setTextColor(96,123,104);pdf.setFontSize(15);pdf.text('LAAB STUDIO PILATES - STAFF MANAGER',14,18);
+   pdf.setFontSize(18);pdf.text('Piano mensile Posti Fissi',14,29);pdf.setTextColor(40,50,45);pdf.setFontSize(11);
+   pdf.text('Sede: '+location,14,39);pdf.text('Centro prenotazioni: '+center,14,46);pdf.text('Mese: '+month,14,53);
+   autoTable(pdf,{startY:61,head:[['Giorno','Orario','Nominativo','Note']],body:ordered.map(r=>[r.weekday,r.time_slot,r.client_name||'—',r.notes||'—']),styles:{fontSize:9,cellPadding:3},headStyles:{fillColor:[232,238,232],textColor:[38,53,46]},alternateRowStyles:{fillColor:[248,250,248]},didDrawPage:()=>{pdf.setFontSize(8);pdf.setTextColor(110);pdf.text('LAAB Studio Pilates · Staff Manager',14,287)}});
+   const filename='LAAB_Posti_Fissi_'+location.replace(/[^a-z0-9]/gi,'_')+'_'+month+'.pdf';
+   pdf.save(filename);
+   flash('PDF creato: controlla la cartella Download di Chrome.');
+  }catch(err){console.error('Export PDF error',err);alert('Esportazione PDF non riuscita: '+(err?.message||'riprova'));}
  }
  function chooseLocation(id){LI(id);const link=locations.find(x=>x.location_id===id);CI(link?.booking_center_id||"")}
  return <><Heading title="Posti Fissi" sub="Piano mensile separato per ciascuna sede, anche quando il centro prenotazioni è condiviso."/><Panel title="Scegli sede e mese"><div className="row wrap gap"><label>Sede<select value={locationId} onChange={e=>chooseLocation(e.target.value)}>{locations.map(l=><option key={l.location_id} value={l.location_id}>{l.location_name}</option>)}</select></label><label>Mese<input type="month" value={month} onChange={e=>MM(e.target.value)}/></label><button type="button" className="secondary" onClick={copy} disabled={!locationId}>Copia piano mese precedente</button><button type="button" className="primary" onClick={exportPdf} disabled={!locationId}>Esporta in PDF</button></div></Panel>{error&&<div className="alert">{error}</div>}{loading?<Empty>Caricamento…</Empty>:<Panel title="Aggiungi posto fisso"><form className="formgrid" onSubmit={add}><label>Giorno<select value={day} onChange={e=>RD(e.target.value)}>{days.filter(d=>d!=="Domenica").map(d=><option key={d}>{d}</option>)}</select></label><label>Ora di inizio<select value={time} onChange={e=>RT(e.target.value)}>{slots.map(t=><option key={t} value={t}>{t}</option>)}</select></label><small>Durata lezione: 50 minuti · Fine automatica alle {lessonTimeRange(time)}</small><label>Nominativo (facoltativo)<input value={name} onChange={e=>RN(e.target.value)} placeholder="Lascia vuoto per posto senza nominativo" maxLength="160"/></label><label>Note<input value={notes} onChange={e=>RN2(e.target.value)} maxLength="500"/></label><button className="primary">Aggiungi posto fisso</button></form></Panel>}{rows.length?days.filter(d=>d!=="Domenica").map(d=>{const group=rows.filter(r=>r.weekday===d);return group.length?<Panel key={d} title={d}>{group.map(row=><div className="row wrap gap" key={row.id}><label>Ora di inizio<select value={String(row.time_slot||"07:00").split("–")[0]} onChange={e=>update(row,"time_slot",e.target.value+"–"+lessonTimeRange(e.target.value))}>{slots.map(t=><option key={t} value={t}>{t}</option>)}</select></label><small>Durata: 50 min · Fine {lessonTimeRange(String(row.time_slot||"07:00").split("–")[0])}</small><label>Nominativo<input value={row.client_name} onChange={e=>update(row,"client_name",e.target.value)} maxLength="160"/></label><label>Note<input value={row.notes||""} onChange={e=>update(row,"notes",e.target.value)} maxLength="500"/></label><button type="button" className="secondary danger" onClick={()=>remove(row)}>Elimina</button></div>)}</Panel>:null}):<Empty>Nessun posto fisso per questa sede e questo mese.</Empty>}</>}
