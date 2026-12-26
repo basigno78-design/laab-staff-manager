@@ -210,7 +210,8 @@ function FixedSpots({profile,flash}) {
   const ordered=sortFixedSpots(rows);
   if(!window.jspdf){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)}).catch(()=>alert('Impossibile caricare il generatore PDF. Controlla la connessione e riprova.'));}
   if(!window.jspdf)return;
-  const {jsPDF}=window.jspdf;const pdf=new jsPDF();
+  if(!window.jspdfAutoTable){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)}).catch(()=>alert('Impossibile caricare il componente tabella PDF. Riprova.'));}
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF();if(!pdf.autoTable){alert('Generatore tabella PDF non disponibile. Riprova.');return}
   pdf.setTextColor(96,123,104);pdf.setFontSize(15);pdf.text('LAAB STUDIO PILATES - STAFF MANAGER',14,18);
   pdf.setFontSize(18);pdf.text('Piano mensile Posti Fissi',14,29);pdf.setTextColor(40,50,45);pdf.setFontSize(11);
   pdf.text('Sede: '+location,14,39);pdf.text('Centro prenotazioni: '+center,14,46);pdf.text('Mese: '+month,14,53);
