@@ -216,7 +216,23 @@ function FixedSpots({profile,flash}) {
   pdf.setFontSize(18);pdf.text('Piano mensile Posti Fissi',14,29);pdf.setTextColor(40,50,45);pdf.setFontSize(11);
   pdf.text('Sede: '+location,14,39);pdf.text('Centro prenotazioni: '+center,14,46);pdf.text('Mese: '+month,14,53);
   pdf.autoTable({startY:61,head:[['Giorno','Orario','Nominativo','Note']],body:ordered.map(r=>[r.weekday,r.time_slot,r.client_name||'—',r.notes||'—']),styles:{fontSize:9,cellPadding:3},headStyles:{fillColor:[232,238,232],textColor:[38,53,46]},alternateRowStyles:{fillColor:[248,250,248]},didDrawPage:()=>{pdf.setFontSize(8);pdf.setTextColor(110);pdf.text('LAAB Studio Pilates · Staff Manager',14,287)}});
-  pdf.save('LAAB_Posti_Fissi_'+location.replace(/[^a-z0-9]/gi,'_')+'_'+month+'.pdf');
+  const filename='LAAB_Posti_Fissi_'+location.replace(/[^a-z0-9]/gi,'_')+'_'+month+'.pdf';
+  // Chrome consente di scegliere una cartella del PC e salvare il PDF direttamente lì.
+  if(window.showDirectoryPicker){
+    try{
+      const folder=await window.showDirectoryPicker({id:'laab-posti-fissi',mode:'readwrite'});
+      const fileHandle=await folder.getFileHandle(filename,{create:true});
+      const writable=await fileHandle.createWritable();
+      await writable.write(pdf.output('blob'));
+      await writable.close();
+      alert('PDF salvato nella cartella selezionata: '+filename);
+      return;
+    }catch(err){
+      if(err?.name==='AbortError')return;
+      alert('Non riesco a salvare direttamente nella cartella scelta. Avvio il download normale del PDF.');
+    }
+  }
+  pdf.save(filename);
  }
  function chooseLocation(id){LI(id);const link=locations.find(x=>x.location_id===id);CI(link?.booking_center_id||"")}
  return <><Heading title="Posti Fissi" sub="Piano mensile separato per ciascuna sede, anche quando il centro prenotazioni è condiviso."/><Panel title="Scegli sede e mese"><div className="row wrap gap"><label>Sede<select value={locationId} onChange={e=>chooseLocation(e.target.value)}>{locations.map(l=><option key={l.location_id} value={l.location_id}>{l.location_name}</option>)}</select></label><label>Mese<input type="month" value={month} onChange={e=>MM(e.target.value)}/></label><button type="button" className="secondary" onClick={copy} disabled={!locationId}>Copia piano mese precedente</button><button type="button" className="primary" onClick={exportPdf} disabled={!locationId}>Esporta in PDF</button></div></Panel>{error&&<div className="alert">{error}</div>}{loading?<Empty>Caricamento…</Empty>:<Panel title="Aggiungi posto fisso"><form className="formgrid" onSubmit={add}><label>Giorno<select value={day} onChange={e=>RD(e.target.value)}>{days.filter(d=>d!=="Domenica").map(d=><option key={d}>{d}</option>)}</select></label><label>Ora di inizio<select value={time} onChange={e=>RT(e.target.value)}>{slots.map(t=><option key={t} value={t}>{t}</option>)}</select></label><small>Durata lezione: 50 minuti · Fine automatica alle {lessonTimeRange(time)}</small><label>Nominativo (facoltativo)<input value={name} onChange={e=>RN(e.target.value)} placeholder="Lascia vuoto per posto senza nominativo" maxLength="160"/></label><label>Note<input value={notes} onChange={e=>RN2(e.target.value)} maxLength="500"/></label><button className="primary">Aggiungi posto fisso</button></form></Panel>}{rows.length?days.filter(d=>d!=="Domenica").map(d=>{const group=rows.filter(r=>r.weekday===d);return group.length?<Panel key={d} title={d}>{group.map(row=><div className="row wrap gap" key={row.id}><label>Ora di inizio<select value={String(row.time_slot||"07:00").split("–")[0]} onChange={e=>update(row,"time_slot",e.target.value+"–"+lessonTimeRange(e.target.value))}>{slots.map(t=><option key={t} value={t}>{t}</option>)}</select></label><small>Durata: 50 min · Fine {lessonTimeRange(String(row.time_slot||"07:00").split("–")[0])}</small><label>Nominativo<input value={row.client_name} onChange={e=>update(row,"client_name",e.target.value)} maxLength="160"/></label><label>Note<input value={row.notes||""} onChange={e=>update(row,"notes",e.target.value)} maxLength="500"/></label><button type="button" className="secondary danger" onClick={()=>remove(row)}>Elimina</button></div>)}</Panel>:null}):<Empty>Nessun posto fisso per questa sede e questo mese.</Empty>}</>}
