@@ -232,15 +232,28 @@ function FixedSpots({profile,flash}) {
    autoTable(pdf,{startY:61,head:[['Giorno','Orario','Nominativo','Note']],body:ordered.map(r=>[r.weekday,r.time_slot,r.client_name||'—',r.notes||'—']),styles:{fontSize:9,cellPadding:3},headStyles:{fillColor:[232,238,232],textColor:[38,53,46]},alternateRowStyles:{fillColor:[248,250,248]},didDrawPage:()=>{pdf.setFontSize(8);pdf.setTextColor(110);pdf.text('LAAB Studio Pilates · Staff Manager',14,287)}});
    const filename='LAAB_Posti_Fissi_'+location.replace(/[^a-z0-9]/gi,'_')+'_'+month+'.pdf';
    // Apri la finestra Salva con nome così l'utente può scegliere la cartella "Posti Fissi".
+   let savedWithPicker=false;
    if(window.showSaveFilePicker){
-     const handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:'Documento PDF',accept:{'application/pdf':['.pdf']}}]});
-     const writable=await handle.createWritable();
-     await writable.write(pdf.output('blob'));
-     await writable.close();
-     flash('PDF salvato nella cartella scelta.');
-   }else{
-     pdf.save(filename);
-     flash('PDF scaricato. Seleziona la cartella Posti Fissi e spostalo lì.');
+     try{
+       const handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:'Documento PDF',accept:{'application/pdf':['.pdf']}}]});
+       const writable=await handle.createWritable();
+       await writable.write(pdf.output('blob'));
+       await writable.close();
+       savedWithPicker=true;
+       flash('PDF salvato nella cartella scelta.');
+     }catch(pickerErr){
+       if(pickerErr?.name==='AbortError')return;
+       console.warn('Salva con nome non disponibile, avvio download standard',pickerErr);
+     }
+   }
+   if(!savedWithPicker){
+     const blob=pdf.output('blob');
+     const url=URL.createObjectURL(blob);
+     const link=document.createElement('a');
+     link.href=url;link.download=filename;link.style.display='none';
+     document.body.appendChild(link);link.click();link.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),2000);
+     flash('PDF scaricato: controlla Download nel browser.');
    }
   }catch(err){console.error('Export PDF error',err);alert('Esportazione PDF non riuscita: '+(err?.message||'riprova'));}
  }
