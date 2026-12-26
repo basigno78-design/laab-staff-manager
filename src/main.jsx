@@ -8,7 +8,8 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const db = url && key ? createClient(url, key) : null;
 const eur = n => new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n||0));
-const when = v => v ? new Date(v).toLocaleString("it-IT",{dateStyle:"medium",timeStyle:"short"}) : "—";\nconst lessonTimeRange = start => { const [h,m]=String(start||"07:00").split(":").map(Number); const end=h*60+m+50; return `${String(Math.floor(end/60)).padStart(2,"0")}:${String(end%60).padStart(2,"0")}`; };
+const when = v => v ? new Date(v).toLocaleString("it-IT",{dateStyle:"medium",timeStyle:"short"}) : "—";
+const lessonTimeRange = start => { const [h,m]=String(start||"07:00").split(":").map(Number); const end=h*60+m+50; return `${String(Math.floor(end/60)).padStart(2,"0")}:${String(end%60).padStart(2,"0")}`; };
 
 function App(){
  const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[studio,setStudio]=useState("");
