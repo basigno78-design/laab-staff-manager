@@ -238,3 +238,8 @@ header{border-bottom-color:#d5dcae}
 .sidebar-toggle:hover{background:#e0e8b3}
 .secure,.logout{color:#626d2c}
 footer{color:#858d54}
+
+/* Chat: nomi delle persone in verde chiaro e contatori leggibili */
+.chat-inbox-info b,.chat-sender-name{color:#c9e6a3!important;font-weight:750}
+.chat-count-badge{background:#a7c978;color:#26351e;font-weight:800;box-shadow:0 0 0 2px #dcebc8}
+.chat-avatar{background:#a7c978;color:#26351e}
