@@ -125,3 +125,50 @@
 .chat-inbox-info small{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .chat-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:20px;background:#8b9b87;color:#fff;font-size:12px}
 @media(max-width:600px){.chat-inbox-row{padding:11px}.chat-avatar{width:42px;height:42px;flex-basis:42px}}
+
+
+/* Tema generale LAAB: verde salvia come colore base dell'app e di tutte le sezioni */
+:root{
+ --laab-sage:#9caf98;
+ --laab-sage-dark:#526b55;
+ --laab-sage-deep:#3e5742;
+ --laab-sage-light:#e8eee5;
+ --laab-sage-pale:#f4f7f1;
+ --laab-sage-border:#d5dfd2;
+ --laab-beige:#c5ad8a;
+}
+body{background:var(--laab-sage-pale);color:#354238}
+.sidebar{background:var(--laab-sage-light)}
+.studio,.secure,.muted,.eyebrow{color:#718571}
+.nav{color:#607362}
+.nav.active,.nav:hover{background:#d2dfd0;color:var(--laab-sage-deep)}
+header{border-bottom-color:var(--laab-sage-border)}
+.welcome{background:#e2ebdf;border:1px solid #d5e0d1}
+.stat,.panel{border-color:#e0e8dc}
+.stat svg{color:var(--laab-sage-dark)}
+.primary{background:var(--laab-sage-dark);color:#fff}
+.primary:hover{background:var(--laab-sage-deep)}
+.secondary{background:#e1e9de;color:var(--laab-sage-deep)}
+.secondary:hover{background:#d4e0d1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #829982;outline-offset:2px}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#d5dfd2;background:#fbfcf9}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#8fa58c}
+.empty{background:#f4f7f1;color:#748474}
+.success{background:#e3eee0;color:#526b55}
+.progress{background:var(--laab-sage)}
+.notification-bell{background:#e2ebdf;color:var(--laab-sage-deep)}
+.notification-unread{background:#edf3e9;border-left-color:var(--laab-sage-dark)}
+.chatbubble.mine{background:#e2ebdf;border-color:#d0dfcc}
+.chat-unread-list{border-color:#d5dfd2;background:#f4f7f1}
+.chat-unread-list>b{color:var(--laab-sage-dark)}
+.chat-avatar{background:var(--laab-sage-dark)}
+.chat-count-badge{background:var(--laab-sage-dark)}
+.booking-calendar .calendar-weekday{color:var(--laab-sage-dark)}
+.calendar-day b,.calendar-month{color:var(--laab-sage-deep)}
+.client-profile-top h2,.package-metrics b{color:var(--laab-sage-dark)}
+.package-card{border-color:#d5dfd2;background:linear-gradient(135deg,#eaf1e7,#f6f7f2)}
+.sidebar-toggle{border-color:#d5dfd2;background:#f4f7f1;color:var(--laab-sage-dark)}
+.sidebar-toggle:hover{background:#e2ebdf}
+.secure{color:var(--laab-sage-dark)}
+.logout{color:var(--laab-sage-dark)}
+footer{color:#879787}
