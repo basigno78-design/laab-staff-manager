@@ -172,3 +172,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .secure{color:var(--laab-sage-dark)}
 .logout{color:var(--laab-sage-dark)}
 footer{color:#879787}
+
+/* LAAB: verde oliva caldo, naturale e avvolgente */
+:root{--laab-olive:#8b9062;--laab-olive-dark:#62683f;--laab-olive-deep:#4d5334;--laab-olive-light:#e9e8d9;--laab-olive-pale:#f7f6ef;--laab-olive-border:#dcdcc7}
+body{background:var(--laab-olive-pale);color:#403f32}
+.sidebar{background:var(--laab-olive-light)}
+.studio,.secure,.muted,.eyebrow{color:#777956}
+.nav{color:#696b4e}.nav.active,.nav:hover{background:#d9dcc4;color:var(--laab-olive-deep)}
+header{border-bottom-color:var(--laab-olive-border)}
+.welcome{background:#e5e6d3;border:1px solid #d8dbc5}
+.stat,.panel{border-color:#e6e5d8}.stat svg{color:var(--laab-olive-dark)}
+.primary{background:var(--laab-olive-dark);color:#fff}.primary:hover{background:var(--laab-olive-deep)}
+.secondary{background:#e5e6d4;color:var(--laab-olive-deep)}.secondary:hover{background:#d8dcc5}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#dcdcc7;background:#fdfcf8}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#999d70}
+.empty{background:#f7f6ef;color:#77785f}.success{background:#e7ead8;color:#62683f}.progress{background:var(--laab-olive)}
+.notification-bell{background:#e5e6d3;color:var(--laab-olive-deep)}.notification-unread{background:#f0f0e2;border-left-color:var(--laab-olive-dark)}
+.chatbubble.mine{background:#e5e6d3;border-color:#d8dbc5}.chat-unread-list{border-color:#dcdcc7;background:#f7f6ef}.chat-unread-list>b{color:var(--laab-olive-dark)}
+.chat-avatar,.chat-count-badge{background:var(--laab-olive-dark)}
+.booking-calendar .calendar-weekday{color:var(--laab-olive-dark)}.calendar-day b,.calendar-month{color:var(--laab-olive-deep)}
+.client-profile-top h2,.package-metrics b{color:var(--laab-olive-dark)}
+.package-card{border-color:#dcdcc7;background:linear-gradient(135deg,#eeeedf,#f8f6ef)}
+.sidebar-toggle{border-color:#dcdcc7;background:#f7f6ef;color:var(--laab-olive-dark)}.sidebar-toggle:hover{background:#e5e6d3}
+.secure,.logout{color:var(--laab-olive-dark)}footer{color:#929276}
