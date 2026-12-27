@@ -195,3 +195,46 @@ header{border-bottom-color:var(--laab-olive-border)}
 .package-card{border-color:#dcdcc7;background:linear-gradient(135deg,#eeeedf,#f8f6ef)}
 .sidebar-toggle{border-color:#dcdcc7;background:#f7f6ef;color:var(--laab-olive-dark)}.sidebar-toggle:hover{background:#e5e6d3}
 .secure,.logout{color:var(--laab-olive-dark)}footer{color:#929276}
+
+
+/* LAAB: oliva caldo più vivo e riconoscibile, meno spento/grigiastro */
+:root{
+ --laab-olive:#9aa34d;
+ --laab-olive-dark:#626d2c;
+ --laab-olive-deep:#46501e;
+ --laab-olive-light:#e8edc9;
+ --laab-olive-pale:#fbf9ef;
+ --laab-olive-border:#d5dcae;
+}
+body{background:var(--laab-olive-pale);color:#3f432b}
+.sidebar{background:#e8edc9}
+.studio,.secure,.muted,.eyebrow{color:#697438}
+.nav{color:#5d6730}
+.nav.active,.nav:hover{background:#d4df9f;color:#46501e}
+header{border-bottom-color:#d5dcae}
+.welcome{background:#e0e8b3;border:1px solid #cbd58b}
+.stat,.panel{border-color:#e4e6d3}
+.stat svg{color:#626d2c}
+.primary{background:#626d2c;color:#fff}
+.primary:hover{background:#46501e}
+.secondary{background:#e0e8b3;color:#46501e}
+.secondary:hover{background:#d4df9f}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#d5dcae;background:#fffef9}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#9aa34d}
+.empty{background:#fbf9ef;color:#697438}
+.success{background:#e8edc9;color:#626d2c}
+.progress{background:#9aa34d}
+.notification-bell{background:#e0e8b3;color:#46501e}
+.notification-unread{background:#edf1d7;border-left-color:#626d2c}
+.chatbubble.mine{background:#e0e8b3;border-color:#cbd58b}
+.chat-unread-list{border-color:#d5dcae;background:#fbf9ef}
+.chat-unread-list>b{color:#626d2c}
+.chat-avatar,.chat-count-badge{background:#626d2c}
+.booking-calendar .calendar-weekday{color:#626d2c}
+.calendar-day b,.calendar-month{color:#46501e}
+.client-profile-top h2,.package-metrics b{color:#626d2c}
+.package-card{border-color:#d5dcae;background:linear-gradient(135deg,#e8edc9,#fbf9ef)}
+.sidebar-toggle{border-color:#d5dcae;background:#fbf9ef;color:#626d2c}
+.sidebar-toggle:hover{background:#e0e8b3}
+.secure,.logout{color:#626d2c}
+footer{color:#858d54}
