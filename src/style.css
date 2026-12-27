@@ -243,3 +243,11 @@ footer{color:#858d54}
 .chat-inbox-info b,.chat-sender-name{color:#c9e6a3!important;font-weight:750}
 .chat-count-badge{background:#a7c978;color:#26351e;font-weight:800;box-shadow:0 0 0 2px #dcebc8}
 .chat-avatar{background:#a7c978;color:#26351e}
+
+/* Chat inbox LAAB: righe verde chiaro coordinate con il tema oliva */
+.chat-inbox-row{background:#e8edc9!important;border:1px solid #d5dcae!important;color:#46501e!important}
+.chat-inbox-row:hover{background:#dce6b2!important}
+.chat-inbox-info b{color:#46501e!important}
+.chat-inbox-info small{color:#626d2c!important;opacity:1!important}
+.chat-avatar{background:#a7c978!important;color:#26351e!important}
+.chat-count-badge{background:#626d2c!important;color:#fff!important;box-shadow:0 0 0 2px #dce6b2!important}
