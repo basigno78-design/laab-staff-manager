@@ -279,7 +279,7 @@ function InstructorPdfReports({data,profile}){
 }
 
 function InstructorAgenda({profile,admin,data,flash}){
- const [access,A]=useState([]),[rows,R]=useState([]),[loading,L]=useState(true),[error,E]=useState(""),[locationId,LI]=useState(""),[week,W]=useState(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}),[title,T]=useState("Lezione Pilates"),[day,D]=useState(""),[start,S]=useState("09:00"),[end,EN]=useState("09:50"),[notes,N]=useState(""),[instructor,I]=useState(profile.id),[editing,ED]=useState("");
+ const [access,A]=useState([]),[rows,R]=useState([]),[loading,L]=useState(true),[error,E]=useState(""),[locationId,LI]=useState(""),[week,W]=useState("2027-01-04"),[title,T]=useState("Lezione Pilates"),[day,D]=useState(""),[start,S]=useState("09:00"),[end,EN]=useState("09:50"),[notes,N]=useState(""),[instructor,I]=useState(profile.id),[editing,ED]=useState("");
  const staff=data.staff.filter(x=>x.role==="instructor"&&x.is_active),locations=data.locations;
  async function loadAccess(){const q=db.from("instructor_agenda_access").select("location_id,instructor_id").eq("studio_id",profile.studio_id);if(!admin)q.eq("instructor_id",profile.id);const {data,error}=await q;if(error)E(error.message);A(data||[])}
  async function loadRows(){L(true);E("");let q=db.from("agenda_lessons").select("id,location_id,instructor_id,lesson_title,starts_at,ends_at,notes").eq("studio_id",profile.studio_id).gte("starts_at",new Date(week+"T00:00:00").toISOString()).lt("starts_at",new Date(new Date(week+"T00:00:00").getTime()+7*86400000).toISOString()).order("starts_at");if(locationId)q=q.eq("location_id",locationId);const {data,error}=await q;if(error)E(error.message);R(data||[]);L(false)}
