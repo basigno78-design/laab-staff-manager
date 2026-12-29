@@ -256,3 +256,57 @@ footer{color:#858d54}
 
 /* Tinta verde oliva delicata per il lettering del logo LAAB */
 .brand-logo-img{filter:sepia(.22) saturate(1.25) hue-rotate(18deg)}
+
+
+/* LAAB mobile-friendly warm olive palette: softened greens, beige and ivory */
+:root{
+ --laab-olive:#858866;
+ --laab-olive-dark:#626548;
+ --laab-olive-deep:#4d5038;
+ --laab-olive-light:#eeede3;
+ --laab-olive-pale:#f8f7f1;
+ --laab-olive-border:#deddd0;
+ --laab-beige:#c8b596;
+}
+body{background:var(--laab-olive-pale);color:#414237}
+.sidebar{background:var(--laab-olive-light)}
+.studio,.secure,.muted,.eyebrow{color:#777862}
+.nav{color:#66684f}
+.nav.active,.nav:hover{background:#dddecf;color:var(--laab-olive-deep)}
+header{border-bottom-color:var(--laab-olive-border)}
+.welcome{background:#eeeee3;border:1px solid #e0dfd1}
+.stat,.panel{border-color:#e8e7dd}
+.stat svg{color:var(--laab-olive-dark)}
+.primary{background:var(--laab-olive-dark);color:#fff}
+.primary:hover{background:var(--laab-olive-deep)}
+.secondary{background:#e8e7da;color:var(--laab-olive-deep)}
+.secondary:hover{background:#dddecf}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#deddd0;background:#fffefa}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#999a79}
+.empty{background:#f8f7f1;color:#777862}
+.success{background:#e9ebdf;color:#626548}
+.progress{background:var(--laab-olive)}
+.notification-bell{background:#eeeee3;color:var(--laab-olive-deep)}
+.notification-unread{background:#f1f1e8;border-left-color:var(--laab-olive-dark)}
+.chatbubble.mine{background:#eeeee3;border-color:#e0dfd1}
+.chat-unread-list{border-color:#deddd0;background:#f8f7f1}
+.chat-unread-list>b{color:var(--laab-olive-dark)}
+.chat-avatar,.chat-count-badge{background:var(--laab-olive-dark);color:#fff}
+.booking-calendar .calendar-weekday{color:var(--laab-olive-dark)}
+.calendar-day b,.calendar-month{color:var(--laab-olive-deep)}
+.client-profile-top h2,.package-metrics b{color:var(--laab-olive-dark)}
+.package-card{border-color:#deddd0;background:linear-gradient(135deg,#eeede3,#f8f7f1)}
+.sidebar-toggle{border-color:#deddd0;background:#f8f7f1;color:var(--laab-olive-dark)}
+.sidebar-toggle:hover{background:#eeeee3}
+.secure,.logout{color:var(--laab-olive-dark)}
+footer{color:#92927b}
+.chat-inbox-row{background:#eeede3!important;border:1px solid #deddd0!important;color:#4d5038!important}
+.chat-inbox-row:hover{background:#e5e4d7!important}
+.chat-inbox-info b{color:#4d5038!important}
+.chat-inbox-info small,.chat-contact-button small{color:#626548!important;opacity:1!important}
+.chat-avatar{background:#858866!important;color:#fff!important}
+.chat-count-badge{background:#626548!important;color:#fff!important;box-shadow:0 0 0 2px #e5e4d7!important}
+.chat-contact-button{border-color:#deddd0;background:#eeede3;color:#4d5038}
+.chat-contact-button:hover{background:#e5e4d7}
+.chat-contact-action{color:#626548}
+.brand-logo-img{filter:none}
