@@ -331,3 +331,21 @@ button.secondary{background:#e8e7da!important;color:#4d5038!important}
  .panel,.stat{background:#fffefa!important;color:#414237!important}
  .welcome{background:#eeeee3!important;color:#414237!important}
 }
+
+
+/* Strong light-theme reset for browsers that force dark rendering */
+:root,html,body{color-scheme:only light!important;forced-color-adjust:none!important;background-color:#f6f5ed!important;color:#454638!important}
+body *{forced-color-adjust:none!important}
+.layout{background-color:#f6f5ed!important}
+.sidebar{background-color:#e8e8d9!important}
+main,.main{background-color:#f6f5ed!important}
+header{background-color:#f6f5ed!important}
+.welcome{background-color:#e7e8d8!important;color:#454638!important}
+.panel,.stat{background-color:#fffdf6!important;color:#454638!important}
+.nav{background-color:transparent!important;color:#5d6048!important}
+.nav.active{background-color:#d8dbc6!important;color:#42472f!important}
+button,.primary,.secondary{forced-color-adjust:none!important}
+.primary{background-color:#6e7350!important;color:#fffdf6!important}
+.secondary{background-color:#e6e3d2!important;color:#4d5038!important}
+input,select,textarea{background-color:#fffdf6!important;color:#454638!important}
+.chat-inbox-row,.chat-contact-button{background-color:#e8e8d9!important;color:#4d5038!important}
