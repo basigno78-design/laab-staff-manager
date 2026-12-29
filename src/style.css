@@ -217,14 +217,14 @@ header{border-bottom-color:#d8d8c8}.welcome{background:#e5e4d8;border:1px solid 
 .chat-avatar{background:#a7c978;color:#26351e}
 
 /* Chat inbox LAAB: righe verde chiaro coordinate con il tema oliva */
-.chat-inbox-row{background:#e8edc9!important;border:1px solid #d5dcae!important;color:#46501e!important}
-.chat-inbox-row:hover{background:#dce6b2!important}
-.chat-inbox-info b{color:#46501e!important}
-.chat-inbox-info small{color:#626d2c!important;opacity:1!important}
-.chat-avatar{background:#a7c978!important;color:#26351e!important}
-.chat-count-badge{background:#626d2c!important;color:#fff!important;box-shadow:0 0 0 2px #dce6b2!important}
+.chat-inbox-row{background:#e4e3d7!important;border:1px solid #d8d8c8!important;color:#4d503b!important}
+.chat-inbox-row:hover{background:#d8d8c7!important}
+.chat-inbox-info b{color:#4d503b!important}
+.chat-inbox-info small{color:#66694d!important;opacity:1!important}
+.chat-avatar{background:#858866!important;color:#fff!important}
+.chat-count-badge{background:#66694d!important;color:#fff!important;box-shadow:0 0 0 2px #e4e3d7!important}
 
-.chat-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}.chat-contact-button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:1px solid #d5dcae;border-radius:12px;background:#e8edc9;color:#46501e;text-align:left;cursor:pointer;transition:background .15s,transform .15s}.chat-contact-button:hover{background:#dce6b2;transform:translateY(-1px)}.chat-contact-button b{font-size:16px}.chat-contact-button small{color:#626d2c}.chat-contact-action{font-size:12px;color:#626d2c;margin-top:2px}
+.chat-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}.chat-contact-button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:1px solid #d8d8c8;border-radius:12px;background:#e4e3d7;color:#4d503b;text-align:left;cursor:pointer;transition:background .15s,transform .15s}.chat-contact-button:hover{background:#d8d8c7;transform:translateY(-1px)}.chat-contact-button b{font-size:16px}.chat-contact-button small{color:#66694d}.chat-contact-action{font-size:12px;color:#66694d,margin-top:2px}
 
 /* Tinta verde oliva delicata per il lettering del logo LAAB */
 .brand-logo-img{filter:sepia(.22) saturate(1.25) hue-rotate(18deg)}
