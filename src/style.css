@@ -197,48 +197,20 @@ header{border-bottom-color:var(--laab-olive-border)}
 .secure,.logout{color:var(--laab-olive-dark)}footer{color:#929276}
 
 
-/* LAAB: oliva caldo più vivo e riconoscibile, meno spento/grigiastro */
-:root{
- --laab-olive:#9aa34d;
- --laab-olive-dark:#626d2c;
- --laab-olive-deep:#46501e;
- --laab-olive-light:#e8edc9;
- --laab-olive-pale:#fbf9ef;
- --laab-olive-border:#d5dcae;
-}
-body{background:var(--laab-olive-pale);color:#3f432b}
-.sidebar{background:#e8edc9}
-.studio,.secure,.muted,.eyebrow{color:#697438}
-.nav{color:#5d6730}
-.nav.active,.nav:hover{background:#d4df9f;color:#46501e}
-header{border-bottom-color:#d5dcae}
-.welcome{background:#e0e8b3;border:1px solid #cbd58b}
-.stat,.panel{border-color:#e4e6d3}
-.stat svg{color:#626d2c}
-.primary{background:#626d2c;color:#fff}
-.primary:hover{background:#46501e}
-.secondary{background:#e0e8b3;color:#46501e}
-.secondary:hover{background:#d4df9f}
-.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#d5dcae;background:#fffef9}
-.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#9aa34d}
-.empty{background:#fbf9ef;color:#697438}
-.success{background:#e8edc9;color:#626d2c}
-.progress{background:#9aa34d}
-.notification-bell{background:#e0e8b3;color:#46501e}
-.notification-unread{background:#edf1d7;border-left-color:#626d2c}
-.chatbubble.mine{background:#e0e8b3;border-color:#cbd58b}
-.chat-unread-list{border-color:#d5dcae;background:#fbf9ef}
-.chat-unread-list>b{color:#626d2c}
-.chat-avatar,.chat-count-badge{background:#626d2c}
-.booking-calendar .calendar-weekday{color:#626d2c}
-.calendar-day b,.calendar-month{color:#46501e}
-.client-profile-top h2,.package-metrics b{color:#626d2c}
-.package-card{border-color:#d5dcae;background:linear-gradient(135deg,#e8edc9,#fbf9ef)}
-.sidebar-toggle{border-color:#d5dcae;background:#fbf9ef;color:#626d2c}
-.sidebar-toggle:hover{background:#e0e8b3}
-.secure,.logout{color:#626d2c}
-footer{color:#858d54}
-
+/* LAAB: verde oliva morbido e caldo */
+:root{--laab-olive:#858866;--laab-olive-dark:#66694d;--laab-olive-deep:#4d503b;--laab-olive-light:#e4e3d7;--laab-olive-pale:#f6f5ef;--laab-olive-border:#d8d8c8}
+body{background:var(--laab-olive-pale);color:#403f35}.sidebar{background:var(--laab-olive-light)}
+.studio,.secure,.muted,.eyebrow{color:#777866}.nav{color:#696a55}.nav.active,.nav:hover{background:#d8d8c7;color:#4d503b}
+header{border-bottom-color:#d8d8c8}.welcome{background:#e5e4d8;border:1px solid #d8d8c8}.stat,.panel{border-color:#e4e3d9}.stat svg{color:#66694d}
+.primary{background:#777b59;color:#fff}.primary:hover{background:#66694d}.secondary{background:#e5e4d8;color:#4d503b}.secondary:hover{background:#d8d8c7}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#d8d8c8;background:#fbfaf6}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#858866}
+.empty{background:#f6f5ef;color:#777866}.success{background:#e5e4d8;color:#66694d}.progress{background:#858866}
+.notification-bell{background:#e5e4d8;color:#4d503b}.notification-unread{background:#f0efe6;border-left-color:#66694d}
+.chatbubble.mine{background:#e5e4d8;border-color:#d8d8c8}.chat-unread-list{border-color:#d8d8c8;background:#f6f5ef}.chat-unread-list>b{color:#66694d}
+.chat-avatar,.chat-count-badge{background:#66694d}.booking-calendar .calendar-weekday{color:#66694d}.calendar-day b,.calendar-month{color:#4d503b}
+.client-profile-top h2,.package-metrics b{color:#66694d}.package-card{border-color:#d8d8c8;background:linear-gradient(135deg,#e5e4d8,#f6f5ef)}
+.sidebar-toggle{border-color:#d8d8c8;background:#f6f5ef;color:#66694d}.sidebar-toggle:hover{background:#e5e4d8}.secure,.logout{color:#66694d}footer{color:#929276}
 /* Chat: nomi delle persone in verde chiaro e contatori leggibili */
 .chat-inbox-info b,.chat-sender-name{color:#c9e6a3!important;font-weight:750}
 .chat-count-badge{background:#a7c978;color:#26351e;font-weight:800;box-shadow:0 0 0 2px #dcebc8}
