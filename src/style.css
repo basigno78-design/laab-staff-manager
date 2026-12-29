@@ -310,3 +310,24 @@ footer{color:#92927b}
 .chat-contact-button:hover{background:#e5e4d7}
 .chat-contact-action{color:#626548}
 .brand-logo-img{filter:none}
+
+
+/* LAAB preview: enforce light warm-olive palette, prevent browser dark-mode inversion */
+:root{color-scheme:light!important;background:#f8f7f1!important;color:#414237!important}
+html,body,#root{background:#f8f7f1!important;color:#414237!important;color-scheme:light!important}
+.layout{background:#f8f7f1!important;color:#414237!important}
+.sidebar{background:#eeede3!important;color:#4d5038!important}
+main,.main{background:#f8f7f1!important;color:#414237!important}
+.panel,.stat{background:#fffefa!important;color:#414237!important;border-color:#deddd0!important}
+.welcome{background:#eeeee3!important;color:#414237!important;border-color:#e0dfd1!important}
+.nav{color:#66684f!important}
+.nav.active,.nav:hover{background:#dddecf!important;color:#4d5038!important}
+button.primary{background:#626548!important;color:#fff!important}
+button.secondary{background:#e8e7da!important;color:#4d5038!important}
+.chat-inbox-row,.chat-contact-button{background:#eeede3!important;color:#4d5038!important}
+@media(prefers-color-scheme:dark){
+ html,body,#root,.layout,main,.main{background:#f8f7f1!important;color:#414237!important}
+ .sidebar{background:#eeede3!important;color:#4d5038!important}
+ .panel,.stat{background:#fffefa!important;color:#414237!important}
+ .welcome{background:#eeeee3!important;color:#414237!important}
+}
