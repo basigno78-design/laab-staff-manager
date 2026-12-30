@@ -256,3 +256,56 @@ footer{color:#858d54}
 
 /* Tinta verde oliva delicata per il lettering del logo LAAB */
 .brand-logo-img{filter:sepia(.22) saturate(1.25) hue-rotate(18deg)}
+
+
+/* LAAB: oliva chiarissimo, tenue e desaturato — riduce l'intensità del verde in tutta l'app */
+:root{
+ --laab-olive:#c2cbb0;
+ --laab-olive-dark:#879477;
+ --laab-olive-deep:#68765a;
+ --laab-olive-light:#f0f2e9;
+ --laab-olive-pale:#faf9f5;
+ --laab-olive-border:#e1e5d8;
+}
+body{background:var(--laab-olive-pale);color:#45483d}
+.sidebar{background:var(--laab-olive-light)}
+.studio,.secure,.muted,.eyebrow{color:#8a9580}
+.nav{color:#7b8871}
+.nav.active,.nav:hover{background:#e5e9dc;color:#68765a}
+header{border-bottom-color:#e1e5d8}
+.welcome{background:#eef1e6;border:1px solid #e1e5d8}
+.stat,.panel{border-color:#eceee6}
+.stat svg{color:#879477}
+.primary{background:#879477;color:#fff}
+.primary:hover{background:#68765a}
+.secondary{background:#e9ede2;color:#68765a}
+.secondary:hover{background:#dfe5d6}
+.formgrid input,.formgrid select,.formgrid textarea,.stack input,.stack select,.stack textarea,form input,form select,form textarea{border-color:#e1e5d8;background:#fff}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus,.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:#b5c0a5}
+.empty{background:#faf9f5;color:#8a9580}
+.success{background:#eef1e6;color:#68765a}
+.progress{background:#c2cbb0}
+.notification-bell{background:#eef1e6;color:#68765a}
+.notification-unread{background:#f3f5ee;border-left-color:#b5c0a5}
+.chatbubble.mine{background:#eef1e6;border-color:#e1e5d8}
+.chat-unread-list{border-color:#e1e5d8;background:#faf9f5}
+.chat-unread-list>b{color:#68765a}
+.chat-avatar,.chat-count-badge{background:#b5c0a5;color:#36402f}
+.booking-calendar .calendar-weekday{color:#879477}
+.calendar-day b,.calendar-month{color:#68765a}
+.client-profile-top h2,.package-metrics b{color:#879477}
+.package-card{border-color:#e1e5d8;background:linear-gradient(135deg,#f0f2e9,#faf9f5)}
+.sidebar-toggle{border-color:#e1e5d8;background:#faf9f5;color:#879477}
+.sidebar-toggle:hover{background:#eef1e6}
+.secure,.logout{color:#879477}
+footer{color:#a0a895}
+.chat-inbox-row{background:#f0f2e9!important;border-color:#e1e5d8!important;color:#68765a!important}
+.chat-inbox-row:hover{background:#e8ece0!important}
+.chat-inbox-info b{color:#68765a!important}
+.chat-inbox-info small{color:#879477!important}
+.chat-avatar{background:#c2cbb0!important;color:#36402f!important}
+.chat-count-badge{background:#879477!important;color:#fff!important;box-shadow:0 0 0 2px #e8ece0!important}
+.chat-contact-button{background:#f0f2e9;border-color:#e1e5d8;color:#68765a}
+.chat-contact-button:hover{background:#e8ece0}
+.chat-contact-button small,.chat-contact-action{color:#879477}
+.brand-logo-img{filter:none}
